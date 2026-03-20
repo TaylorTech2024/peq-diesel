@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PEQ-DIESEL | Especialistas em Linha Diesel</title>
+  <meta name="description" content="A PEQ-DIESEL é especializada em diagnóstico, testes e serviços técnicos para sistemas diesel, veículos e máquinas pesadas." />
+  <style>
+    :root {
+      --blue: #2E5BFF;
+      --red: #E53935;
+      --white: #FFFFFF;
+      --black: #1A1A1A;
+      --text: #EAEAEA;
+      --muted: #BDBDBD;
+      --border: rgba(255,255,255,0.09);
+      --shadow: 0 18px 45px rgba(0,0,0,0.28);
+      --max: 1200px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(46,91,255,0.18), transparent 28%),
+        radial-gradient(circle at top right, rgba(229,57,53,0.16), transparent 24%),
+        linear-gradient(180deg, #0f0f10 0%, #1A1A1A 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(92%, var(--max)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
+      background: rgba(17,17,17,0.78); border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .logo { font-size: 1.9rem; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .logo .peq { color: var(--red); }
+    .logo .diesel { color: var(--blue); }
+    .menu { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .menu a { color: var(--muted); font-weight: 700; transition: .25s ease; }
+    .menu a:hover { color: var(--white); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 14px 22px; border-radius: 999px; font-weight: 800; transition: .25s ease;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), #ff5b58); color: var(--white);
+      box-shadow: 0 10px 24px rgba(229,57,53,0.25);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-outline {
+      border-color: rgba(255,255,255,0.14); color: var(--white); background: rgba(255,255,255,0.03);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.06); }
+    .hero { padding: 76px 0 42px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; }
+    .tag {
+      display: inline-block; padding: 8px 14px; border-radius: 999px; background: rgba(46,91,255,0.14);
+      color: #bcd0ff; font-weight: 800; font-size: .9rem; margin-bottom: 18px;
+      border: 1px solid rgba(46,91,255,0.22);
+    }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1.05; margin-bottom: 18px; text-transform: uppercase; }
+    .hero h1 span:nth-child(1) { color: var(--red); }
+    .hero h1 span:nth-child(2) { color: var(--blue); }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 720px; margin-bottom: 28px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 26px; }
+    .hero-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .point {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; box-shadow: var(--shadow);
+    }
+    .point strong { display: block; color: var(--white); margin-bottom: 6px; font-size: 1rem; }
+    .point span { color: var(--muted); font-size: .95rem; }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); border-radius: 28px; padding: 20px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(46,91,255,0.12), transparent 40%, rgba(229,57,53,0.08));
+      pointer-events: none;
+    }
+    .cartoon-box {
+      position: relative; z-index: 1; background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 24px; padding: 18px;
+    }
+    .cartoon-box img { width: 100%; max-height: 520px; object-fit: contain; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); }
+    section { padding: 42px 0; }
+    .section-header { margin-bottom: 22px; }
+    .section-header span { color: var(--blue); font-weight: 900; text-transform: uppercase; letter-spacing: .6px; font-size: .9rem; }
+    .section-header h2 { font-size: clamp(1.8rem, 3vw, 3rem); margin-top: 8px; margin-bottom: 12px; text-transform: uppercase; }
+    .section-header p { color: var(--muted); max-width: 780px; }
+    .about-grid, .contact-grid, .market-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+    }
+    .card h3 { font-size: 1.3rem; margin-bottom: 12px; color: var(--white); }
+    .card p, .card li { color: var(--muted); }
+    .card ul { padding-left: 18px; display: grid; gap: 8px; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border: 1px solid var(--border); border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+      transition: .25s ease; position: relative; overflow: hidden;
+    }
+    .service-card::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.16); }
+    .service-card h3 { margin-bottom: 10px; color: var(--white); font-size: 1.15rem; }
+    .service-card p { color: var(--muted); font-size: .97rem; }
+    .heavy-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .heavy-item {
+      padding: 18px; border-radius: 20px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); font-weight: 800; text-align: center; color: var(--white);
+    }
+    .market-item {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; margin-top: 12px;
+    }
+    .market-item strong { display: block; margin-bottom: 8px; color: var(--white); }
+    .cta { padding: 18px 0 62px; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(229,57,53,0.14), rgba(46,91,255,0.14));
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 34px; box-shadow: var(--shadow); text-align: center;
+    }
+    .cta-box h2 { font-size: clamp(1.8rem, 3vw, 3rem); margin-bottom: 12px; text-transform: uppercase; }
+    .cta-box p { max-width: 760px; margin: 0 auto 22px; color: var(--muted); }
+    .contact-list { display: grid; gap: 12px; }
+    .contact-item {
+      padding: 15px 16px; border-radius: 16px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .contact-item strong { color: var(--white); display: block; }
+    iframe { width: 100%; min-height: 340px; border: 0; border-radius: 20px; }
+    footer { padding: 26px 0 34px; border-top: 1px solid var(--border); color: var(--muted); }
+    .footer-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 1100px) {
+      .hero-grid, .about-grid, .contact-grid, .market-grid, .services-grid, .heavy-list, .hero-points { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 780px) {
+      .menu { display: none; }
+      .hero, section { padding-top: 34px; }
+      .hero-grid, .about-grid, .contact-grid, .market-grid, .services-grid, .heavy-list, .hero-points { grid-template-columns: 1fr; }
+      .nav { min-height: 72px; }
+      .hero h1 { font-size: 2.2rem; }
+      .cta-box, .card, .service-card, .hero-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a href="#inicio" class="logo"><span class="peq">PEQ</span>-<span class="diesel">DIESEL</span></a>
+      <nav class="menu">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#linha-pesada">Linha Pesada</a>
+        <a href="#marketplace">Marketplace</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/5581981024212" target="_blank">Chamar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="tag">Especialistas em diagnóstico e serviços diesel</div>
+          <h1><span>PEQ</span> <span>DIESEL</span></h1>
+          <p>
+            Soluções técnicas com precisão, confiança e atendimento rápido para linha diesel.
+            A PEQ-DIESEL realiza testes, diagnósticos e serviços especializados em injeção,
+            bombas, turbinas e equipamentos da linha pesada.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/5581981024212" target="_blank">Solicitar atendimento</a>
+            <a class="btn btn-outline" href="#servicos">Ver serviços</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="point">
+              <strong>Diagnóstico preciso</strong>
+              <span>Testes técnicos para identificar falhas com segurança.</span>
+            </div>
+            <div class="point">
+              <strong>Linha pesada</strong>
+              <span>Atendimento para veículos, máquinas e geradores.</span>
+            </div>
+            <div class="point">
+              <strong>Atendimento rápido</strong>
+              <span>Suporte direto pelo WhatsApp para agilizar seu serviço.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="cartoon-box">
+            <img src="cartoon-peq-diesel.png" alt="Cartoon da equipe PEQ-DIESEL" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <span>Sobre a empresa</span>
+          <h2>Confiança e precisão na linha diesel</h2>
+          <p>
+            A PEQ-DIESEL é especializada em diagnóstico, testes e serviços na linha diesel,
+            oferecendo soluções técnicas com precisão e confiabilidade para veículos e máquinas pesadas.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="card">
+            <h3>O que a PEQ-DIESEL faz</h3>
+            <p>
+              Atua com testes avançados, diagnósticos especializados e serviços técnicos voltados ao desempenho,
+              funcionamento e confiabilidade de sistemas diesel. O foco é identificar falhas com rapidez,
+              evitar retrabalho e entregar um serviço técnico de alto nível.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Diferenciais</h3>
+            <ul>
+              <li>Atendimento especializado em sistemas diesel</li>
+              <li>Diagnósticos completos e precisos</li>
+              <li>Serviços para veículos e equipamentos da linha pesada</li>
+              <li>Suporte rápido via WhatsApp</li>
+              <li>Atendimento com foco em confiança e resultado</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-header">
+          <span>Serviços</span>
+          <h2>Testes, diagnósticos e serviços técnicos</h2>
+          <p>
+            Confira os principais serviços prestados pela PEQ-DIESEL para veículos e sistemas da linha diesel.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card"><h3>Teste de injetores Common Rail e Piezo</h3><p>Avaliação completa para verificar funcionamento, vazão e desempenho dos injetores.</p></article>
+          <article class="service-card"><h3>Teste de bomba Common Rail</h3><p>Análise de pressão, funcionamento e eficiência do sistema de alimentação diesel.</p></article>
+          <article class="service-card"><h3>Teste de bomba Denso HP0</h3><p>Diagnóstico específico para bombas Denso, garantindo confiabilidade no sistema.</p></article>
+          <article class="service-card"><h3>Teste de injetores HEUI</h3><p>Verificação técnica de injetores HEUI C7, C9 e 3126B usados em motores Caterpillar.</p></article>
+          <article class="service-card"><h3>Teste de sistemas EUI e EUI Cummins</h3><p>Avaliação completa de sistemas eletrônicos de injeção diesel com TO-A-CamBox.</p></article>
+          <article class="service-card"><h3>Teste de bomba CAT 320D</h3><p>Diagnóstico especializado para equipamentos da linha pesada com foco em desempenho e segurança.</p></article>
+          <article class="service-card"><h3>Codificação de injetores</h3><p>Programação e ajuste para o funcionamento correto dos injetores no sistema eletrônico do motor.</p></article>
+          <article class="service-card"><h3>Recuperação de turbinas</h3><p>Serviço técnico para recuperação de turbinas, buscando eficiência e maior vida útil do conjunto.</p></article>
+          <article class="service-card"><h3>Diagnóstico técnico especializado</h3><p>Inspeções detalhadas para identificar falhas em sistemas diesel e orientar a solução correta.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="linha-pesada">
+      <div class="container">
+        <div class="section-header">
+          <span>Linha pesada</span>
+          <h2>Atendimento para veículos e máquinas pesadas</h2>
+          <p>
+            A PEQ-DIESEL também atende diversos equipamentos da linha pesada com serviço técnico especializado.
+          </p>
+        </div>
+        <div class="heavy-list">
+          <div class="heavy-item">Recuperação de turbinas</div>
+          <div class="heavy-item">Retroescavadeiras</div>
+          <div class="heavy-item">Ônibus</div>
+          <div class="heavy-item">Pás carregadeiras</div>
+          <div class="heavy-item">Tratores</div>
+          <div class="heavy-item">Geradores</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marketplace">
+      <div class="container">
+        <div class="section-header">
+          <span>Atendimento comercial</span>
+          <h2>Estrutura pronta para vender e captar clientes</h2>
+          <p>
+            Um site comercial forte, profissional e preparado para gerar atendimento,
+            orçamento e vendas da PEQ-DIESEL.
+          </p>
+        </div>
+
+        <div class="market-grid">
+          <article class="card">
+            <h3>Atendimento rápido</h3>
+            <div class="market-item"><strong>WhatsApp em destaque</strong> Cliente chama direto da página principal.</div>
+            <div class="market-item"><strong>Serviços organizados</strong> Tudo apresentado de forma clara e profissional.</div>
+            <div class="market-item"><strong>Visual forte</strong> Layout pensado para passar confiança e autoridade.</div>
+          </article>
+
+          <article class="card">
+            <h3>Ideal para converter</h3>
+            <div class="market-item"><strong>Foco em orçamento</strong> Cliente entende rápido o que a empresa faz.</div>
+            <div class="market-item"><strong>Linha pesada em evidência</strong> Facilita captar clientes do setor diesel.</div>
+            <div class="market-item"><strong>Marca valorizada</strong> Cartoon integrado ao visual da empresa.</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-header">
+          <span>Contato</span>
+          <h2>Fale com a PEQ-DIESEL</h2>
+          <p>
+            Atendimento direto e rápido via WhatsApp para tirar dúvidas, solicitar orçamento e agendar serviços.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="card">
+            <h3>Informações de atendimento</h3>
+            <div class="contact-list">
+              <div class="contact-item"><strong>WhatsApp</strong><a href="https://wa.me/5581981024212" target="_blank">(81) 98102-4212</a></div>
+              <div class="contact-item"><strong>Especialidade</strong>Diagnóstico, testes e serviços técnicos em linha diesel.</div>
+              <div class="contact-item"><strong>Atendimento</strong>Veículos, máquinas pesadas, geradores e sistemas diesel em geral.</div>
+              <div class="contact-item"><strong>Endereço</strong>Rua Pederneiras, 4 - Ibura</div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Localização</h3>
+            <iframe src="https://www.google.com/maps?q=Rua%20Pederneiras,%204%20-%20Ibura&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen title="Mapa da PEQ-DIESEL"></iframe>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Seu sistema diesel merece diagnóstico certo</h2>
+          <p>
+            Entre em contato agora com a PEQ-DIESEL e fale com quem entende de linha diesel,
+            testes especializados e atendimento técnico de confiança.
+          </p>
+          <a class="btn btn-primary" href="https://wa.me/5581981024212" target="_blank">Chamar no WhatsApp agora</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div><strong class="logo"><span class="peq">PEQ</span>-<span class="diesel">DIESEL</span></strong></div>
+      <p>© 2026 PEQ-DIESEL. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>
